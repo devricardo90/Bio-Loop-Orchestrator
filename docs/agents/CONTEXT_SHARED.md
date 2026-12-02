@@ -4,7 +4,11 @@
 
 Todo subagente que atuar depois de M9 deve ler este arquivo antes de propor ou executar qualquer tarefa.
 
+Este arquivo e subordinado a `docs/FONTE-DA-VERDADE.md` (DEC-BIO-003). Em caso de divergencia, prevalece a Fonte da Verdade; a divergencia deve ser reportada e reconciliada, nao resolvida por suposicao.
+
 ## Estado global do projeto
+
+> Registro historico do fechamento pos-M9. O estado atual verificado esta em `docs/FONTE-DA-VERDADE.md` §2.1 e em `docs/ops/STATUS.md`.
 
 - baseline pos-M9 limpa e validada
 - trilha principal buyer / seller / admin funcional e com gates reais registrados
@@ -18,8 +22,8 @@ Todo subagente que atuar depois de M9 deve ler este arquivo antes de propor ou e
 - monorepo com `pnpm` + `turborepo`
 - backend `Node.js` + `TypeScript` + `NestJS`
 - `Prisma` + `PostgreSQL`
-- jobs/fila com `BullMQ` + `Redis`
-- auth com `JWT` + `RBAC`
+- jobs `end_auction` / `no_show` por varredura periodica no processo da API (`apps/api/src/jobs`); `Redis` provisionado em compose/CI, sem uso no codigo da API; `BullMQ` nao e utilizado
+- auth com cookies httpOnly + CSRF double-submit + `RBAC`; tokens opacos (nao JWT) e sessoes em memoria do processo da API (ver `docs/FONTE-DA-VERDADE.md` §5)
 - frontend `Next.js` + `TypeScript`
 - contratos claros entre camadas
 - validacao real antes de marcar `DONE`
@@ -36,10 +40,7 @@ Todo subagente que atuar depois de M9 deve ler este arquivo antes de propor ou e
 
 ## Fontes de verdade
 
-1. `docs/ops/BACKLOG2.md` para o fechamento validado de M9
-2. `docs/ops/done/*.done.md` para evidencia de gates fechados
-3. `docs/ops/PILOT_RUNTIME_PROFILE.md` para runtime operacional
-4. `docs/ops/M10.md` + `BACKLOG4/5/6` para a organizacao da continuidade
+A autoridade de cada fonte esta definida em `docs/FONTE-DA-VERDADE.md` §8.1. `docs/ops/BACKLOG2.md`, `docs/ops/PILOT_RUNTIME_PROFILE.md`, `docs/ops/M10.md` e `BACKLOG4/5/6` sao registros historicos (§8.4); `docs/ops/done/*.done.md` continua sendo evidencia de execucao.
 
 ## Regras de trabalho
 
