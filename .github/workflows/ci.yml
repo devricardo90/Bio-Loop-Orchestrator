@@ -6,7 +6,7 @@ on:
 
 jobs:
   quick:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:17-alpine
@@ -72,7 +72,7 @@ jobs:
 
   heavy:
     needs: quick
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:17-alpine
