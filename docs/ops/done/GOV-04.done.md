@@ -1,12 +1,14 @@
 # GOV-04 - Jira Governance
 
-**Date:** 2026-12-09 | **Status:** LOCAL DONE - PUSH APPROVAL PENDING (REVIEW approved by the Owner on 2026-12-09; committed locally, not pushed)
+**Date:** 2026-12-09 | **Status:** REMOTE DONE (Jira BIO-14 `Concluído`)
+
+> **Reconciled by GOV-02 (BIO-15) on 2026-12-13.** The header below reflects the final verified state. The original status at writing time was: "LOCAL DONE - PUSH APPROVAL PENDING". The body is preserved as written.
 
 | Field | Value |
 |---|---|
 | Sprint | 00 - Recovery & Governance |
-| Jira | [BIO-14](https://ricardodesouzafrancisco.atlassian.net/browse/BIO-14) (status `Revisar`) |
-| Branch | `gov/BIO-14-jira-governance`, created from `develop` at `b5ad8cf`. No commit, not pushed. |
+| Jira | [BIO-14](https://ricardodesouzafrancisco.atlassian.net/browse/BIO-14) (`Concluído` on 2026-12-09, after remote validation) |
+| Branch | `gov/BIO-14-jira-governance`, created from `develop` at `b5ad8cf`. Commit `7400afe`; merged via PR #4 (merge commit `83f7644`, 2026-12-09T21:43:17Z); post-merge CI run `48412314688` green (`quick`, `heavy`); no new Vercel, Railway or GitHub deployment; `main` unchanged at `e29cc21`. |
 | References | `docs/FONTE-DA-VERDADE.md` §8.1, §9, §12, §13; DEC-BIO-005, DEC-BIO-006, DEC-BIO-010 |
 
 ## Owner authorization (2026-12-09)
@@ -199,8 +201,8 @@ E2E does not apply: no flow is affected.
 | Start | Approved by the Owner on 2026-12-09 |
 | REVIEW | Approved by the Owner on 2026-12-09 (Option A for the BIO-12 label) |
 | Commit | Approved; local commit on `gov/BIO-14-jira-governance` |
-| Push / PR into `develop` | **Pending Owner approval** |
-| Merge | Pending |
+| Push / PR into `develop` | Approved by the Owner; PR #4 |
+| Merge | Approved by the Owner; merge commit `83f7644`; BIO-14 moved to `Concluído` after remote validation |
 
 ## Next
 

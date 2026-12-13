@@ -1,14 +1,16 @@
 # GOV-01 - Canonical Source of Truth
 
-**Date:** 2026-12-02 | **Status:** LOCAL DONE - REMOTE VALIDATION PENDING
+**Date:** 2026-12-02 | **Status:** REMOTE DONE (Jira BIO-11 `Concluído`)
+
+> **Reconciled by GOV-02 (BIO-15) on 2026-12-13.** The header below reflects the final verified state. The original status at writing time was: "LOCAL DONE - REMOTE VALIDATION PENDING". The body is preserved as written on 2026-12-02.
 
 | Field | Value |
 |---|---|
 | Sprint | 00 - Recovery & Governance |
-| Jira | N/A (project BIO is not created yet; GOV-04) |
-| Branch | `gov/gov-01-source-of-truth` (local only), created from `main` at `e29cc2135a59f1697c08431c719e08c408985462` |
-| Commit | The local commit that introduces this report, `docs(governance): establish Bio-Loop canonical source of truth`. A file cannot contain its own commit SHA, so the SHA goes into the next handoff update (GOV-03) and into Jira (after GOV-04). |
-| Remote validation | PENDING. Push is blocked until GOV-03 verifies deploy isolation and the Owner approves the push. Controlled bootstrap exception: DEC-BIO-014, `docs/FONTE-DA-VERDADE.md` §9.4. |
+| Jira | [BIO-11](https://ricardodesouzafrancisco.atlassian.net/browse/BIO-11) (`Concluído`; created in GOV-04) |
+| Branch | `gov/gov-01-source-of-truth`, created from `main` at `e29cc2135a59f1697c08431c719e08c408985462` (local only at writing time; pushed later with Owner approval) |
+| Commit | `ef3315c`. At writing time: the local commit that introduces this report, `docs(governance): establish Bio-Loop canonical source of truth`. A file cannot contain its own commit SHA, so the SHA goes into the next handoff update (GOV-03) and into Jira (after GOV-04). |
+| Remote validation | DONE. Merged into `develop` via PR #1 (merge commit `bb48bf2`, 2026-12-02); post-merge CI run `46960145522` green (`quick`, `heavy`). Isolation verified by GOV-03. Controlled bootstrap exception used: DEC-BIO-014, FdV §9.4. |
 
 ## Owner authorizations (2026-12-02)
 

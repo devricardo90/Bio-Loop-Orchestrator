@@ -1,25 +1,29 @@
 # MANUAL_APPROVAL_MODE.md
+
+> Subordinado a `docs/FONTE-DA-VERDADE.md` (§8.4, §9, §15). Em caso de divergência, a Fonte da Verdade prevalece.
+
 ## Regra
-O Orquestrador NAO inicia a proxima tarefa sem aprovacao explicita do usuario.
+O agente NAO inicia nenhuma tarefa sem aprovacao explicita do Owner. A fila operacional e o Jira (projeto BIO).
 
-### Estados do Orquestrador
+### Estados do agente
 - IDLE: aguardando selecao/aprovacao
-- EXECUTING: executando a tarefa atual
-- REPORTING: tarefa concluida, aguardando OK do usuario
-- BLOCKED: impedimento tecnico; propor plano B e pedir OK
+- EXECUTING: executando a tarefa atual (Jira: `Em andamento`)
+- REPORTING: tarefa em REVIEW, aguardando decisao do Owner (Jira: `Revisar`)
+- BLOCKED: impedimento tecnico apos 3 tentativas sem progresso; registrar causa e pedir intervencao (Jira: `BLOCKED`)
 
-### Regra de Avanco (gatilho)
-O unico gatilho para iniciar a proxima tarefa e:
-- Usuario responde: "SIM, pode iniciar <TASK_ID>" (ou equivalente)
+### Regra de avanco (gatilho)
+O unico gatilho para iniciar uma tarefa e:
+- Owner responde: "SIM, pode iniciar <ID ou chave BIO>" (ou equivalente explicito)
 
-### Formato obrigatorio de mensagem ao concluir uma tarefa
-**[DONE] <TASK_ID> <nome curto>**
+Cada operacao posterior tem o seu proprio gate (FdV §15): REVIEW, commit, push, merge e deploy. Aprovar uma nao aprova a seguinte.
+
+### Formato obrigatorio de mensagem ao final de cada etapa
+**[<ESTADO>] <CHAVE BIO> / <ID> <nome curto>** — estados: REVIEW_READY, LOCAL DONE, REMOTE DONE, BLOCKED
 - Resumo (3-6 bullets)
 - Arquivos criados/modificados
-- Como rodar / testar (comandos)
+- Validacoes executadas, com codigo de saida real
 - Gate aplicado e resultado
 - Riscos / pendencias
-- Proxima READY sugerida
+- Branch, SHA e `git status` (quando houver commit)
 
-Pergunta final:
-> Posso comecar a proxima task READY: <TASK_ID>?
+Pergunta final: o proximo gate pendente, nomeado explicitamente (por exemplo, "Aprova o commit local de <arquivos> na branch <branch>?").

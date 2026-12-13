@@ -1,4 +1,43 @@
 # STATUS.md
+
+> Estado operacional e objetivo corrente (FdV §8.1, DEC-BIO-004). Subordinado a `docs/FONTE-DA-VERDADE.md`. Fila operacional: Jira, projeto BIO. Roteiro: `docs/ops/LOCAL_FIRST_ROADMAP.md`.
+
+## Objetivo corrente
+
+**Sprint 00 — Recovery & Governance** (Jira sprint 217, épico BIO-1). Concluir BIO-15 (GOV-02), BIO-16 (GOV-05) e o gate G0 (BIO-17). A Sprint 00 só termina depois das três.
+
+**Atualizado:** 2026-12-13 (GOV-02 / BIO-15)
+
+## Sprint 00
+
+| ID | Jira | Tarefa | Estado | Evidência |
+|---|---|---|---|---|
+| GOV-01 | BIO-11 | Canonical Source of Truth | REMOTE DONE | PR #1, merge `bb48bf2`, CI `46960145522` |
+| CI-02 | BIO-12 | Stabilize GitHub Actions Runner | REMOTE DONE | PR #2, merge `19f7eb2`, CI `46958110918` |
+| GOV-03 | BIO-13 | Production Isolation | REMOTE DONE | PR #3, merge `b5ad8cf`, CI `47148188776` |
+| GOV-04 | BIO-14 | Jira Governance | REMOTE DONE | PR #4, merge `83f7644`, CI `48412314688` |
+| GOV-02 | BIO-15 | Canonical Roadmap and Documentation Reconciliation | LOCAL DONE — push pendente (Jira `Revisar`) | `docs/ops/done/GOV-02.done.md` |
+| GOV-05 | BIO-16 | README Factual Correction | BACKLOG | — |
+| G0 | BIO-17 | Owner Governance Approval | BACKLOG | — |
+
+## Estado verificado (2026-12-13)
+
+- `main` = `e29cc21`, congelada (`main-freeze`). `develop` = `83f7644` (`develop-integration` exige `quick` e `heavy`).
+- CI verde na `develop`; runners fixados em `ubuntu-24.04` (CI-02).
+- Produção isolada (GOV-03): Vercel sem conexão Git; Railway sem auto-deploy. Nenhum deploy novo desde 26/05/2026.
+- Produção: Web na Vercel servindo `e29cc21`; API da Railway fora do ar desde 31/07/2026; PostgreSQL de produção em estado desconhecido (Sprint 09).
+- Jira BIO configurado (GOV-04): 10 épicos, sprints 217–227, workflow validado. Mapeamento de status em `LOCAL_FIRST_ROADMAP.md` §1.2.
+
+## Próximo passo
+
+Depois da integração remota e da conclusão da BIO-15: BIO-16 (GOV-05), mediante "SIM, pode iniciar".
+
+---
+
+# Histórico (snapshot até 22/05/2026, preservado)
+
+> O conteúdo abaixo é o STATUS anterior, preservado sem alteração. Itens marcados como "REVIEW", "REVIEW local" ou "commit pendente" (DOCS-01B, UI-01B1, UI-01B2, UI-01C, UI-01D, CI-01D, AUTH-01B) estão desatualizados: o histórico Git da `main` até `e29cc21` contém os commits de 02/05/2026 (`a2ef374`, README do DOCS-01B) e de 22 a 26/05/2026 (`5b9a1f2`, `38ae62c`, `d51ac81`, `db626b0`, `28c237b`, `d99727f`, `bdf4cf3`, `e29cc21`). As mensagens desses commits não trazem os IDs das tarefas, por isso a correspondência tarefa a tarefa não foi reconstruída.
+
 ## Milestones
 - [x] M0 Foundation (repo + monorepo + CI + env + lint/typecheck)
 - [x] M1 Core Trade Slice (Lot Auction Bid Order)

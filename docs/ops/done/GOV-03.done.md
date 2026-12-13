@@ -1,12 +1,14 @@
 # GOV-03 - Production Isolation
 
-**Date:** 2026-12-02 | **Status:** ISOLATION VERIFIED BY REAL PUSHES - REVIEW_READY (report correction; commit and push pending Owner approval)
+**Date:** 2026-12-02 | **Status:** REMOTE DONE (Jira BIO-13 `Concluído`)
+
+> **Reconciled by GOV-02 (BIO-15) on 2026-12-13.** The header below reflects the final verified state. The original status at writing time was: "ISOLATION VERIFIED BY REAL PUSHES - REVIEW_READY (report correction; commit and push pending Owner approval)". The body is preserved as written.
 
 | Field | Value |
 |---|---|
 | Sprint | 00 - Recovery & Governance |
-| Jira | N/A (project BIO is not created yet; GOV-04) |
-| Branch | `gov/gov-03-production-isolation`. Created from `ef3315c` (GOV-01); local commit `aa64eab`; `develop` merged in at `12eadf8` (after GOV-01 integration `bb48bf2`). Not pushed. |
+| Jira | [BIO-13](https://ricardodesouzafrancisco.atlassian.net/browse/BIO-13) (`Concluído`; created in GOV-04) |
+| Branch | `gov/gov-03-production-isolation`. Created from `ef3315c` (GOV-01); local commit `aa64eab`; `develop` merged in at `12eadf8` (after GOV-01 integration `bb48bf2`). Not pushed at writing time. Final commit `9ca85d5`; merged by the Owner via PR #3 (merge commit `b5ad8cf`, 2026-12-03); post-merge CI run `47148188776` green; no new deployment. |
 | References | `docs/FONTE-DA-VERDADE.md`: DEC-BIO-007, DEC-BIO-009, DEC-BIO-014 |
 
 ## Owner authorizations (2026-12-02)
