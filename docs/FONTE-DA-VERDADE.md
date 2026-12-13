@@ -2,9 +2,9 @@
 
 > Documento canônico de produto e governança do Bio-Loop Orchestrator.
 
-**Versão:** 0.1
-**Data:** 02/12/2026
-**Status:** V0.1 APROVADA PELO OWNER em 02/12/2026 (GOV-01, opção A, com patch de lacunas e ajustes de governança; DEC-BIO-013). Decisões e itens marcados como PENDENTE continuam sem autorização até decisão do Owner.
+**Versão:** 0.2
+**Data:** 13/12/2026
+**Status:** V0.1 APROVADA PELO OWNER em 02/12/2026 (GOV-01, opção A, com patch de lacunas e ajustes de governança; DEC-BIO-013). V0.2 (reconciliação da GOV-02 / BIO-15) **APROVADA PELO OWNER em 13/12/2026** (aprovação documental, item a item); integração remota na `develop` pendente dos gates de push e merge. Decisões e itens marcados como PENDENTE continuam sem autorização até decisão do Owner.
 **Referência metodológica:** Fonte da Verdade — Rivelume Labs V1.1 (08/11/2026), §16 a §20. Ela é usada como método, não como escopo: o produto, a stack e as decisões da Rivelume não se aplicam ao Bio-Loop.
 **Baseline Git:** `main` em `e29cc2135a59f1697c08431c719e08c408985462` (verificada em 02/12/2026: local = `origin/main` = remoto).
 
@@ -85,7 +85,7 @@ Nesta fase **não** entram:
 | Observabilidade | Request ID, logging estruturado, `/health` e `/readiness` | [F] `apps/api/src/observability` |
 | Testes | 16 testes de integração da API, smoke Web, 4 specs Playwright (auth, comprador, vendedor, admin) | [F] `apps/api/test`, `apps/web/test`, `tests/e2e` |
 | CI | GitHub Actions em todo push: `quick` (lint, typecheck, test) e `heavy` (drift Prisma, migrate+seed limpo, E2E) | [F] `.github/workflows/ci.yml` |
-| Hospedagem | Web na Vercel e API e Postgres na Railway, ligadas ao GitHub por aplicativo e com deploy em push na `main` | [F] GitHub deployments; configuração efetiva a verificar na GOV-03 |
+| Hospedagem | Web na Vercel e API e Postgres na Railway. Deploys automáticos isolados desde a GOV-03: Vercel desconectada do Git e Railway sem auto-deploy; reconexão só na Sprint 09 | [F] `docs/ops/done/GOV-03.done.md` |
 
 Divergências conhecidas entre documentação antiga e código: a stack declarada com BullMQ, Redis e JWT não corresponde à implementação. Esta Seção 5 prevalece. Mudar sessões ou jobs é decisão de arquitetura **PENDENTE** e não faz parte do escopo atual.
 
@@ -200,10 +200,10 @@ A GOV-01 pode permanecer em **LOCAL DONE** (commit local aprovado, sem push) enq
 
 # 10. ESTRATÉGIA DE BRANCHES
 
-- `main`: congelada no baseline `e29cc21`. Nenhum merge antes do gate G8. Proteção a configurar na GOV-03.
+- `main`: congelada no baseline `e29cc21`. Nenhum merge antes do gate G8. Protegida pelo ruleset `main-freeze` (GOV-03).
 - `develop`: branch de integração do desenvolvimento.
 - Branches de trabalho: uma por tarefa, a partir da `develop` e vinculada à chave Jira (`<tipo>/<CHAVE>-<slug>`). Antes do Jira existir, a Sprint 00 usa os IDs GOV-0X.
-- Integração na `develop` por pull request, depois da revisão e dos gates.
+- Integração na `develop` por pull request, depois da revisão e dos gates. O ruleset `develop-integration` exige os checks `quick` e `heavy` (GOV-03).
 - Nenhum push antes do isolamento de deploys estar verificado (GOV-03). Criar a `develop`, isoladamente, não impede previews da Vercel.
 
 # 11. RESPONSABILIDADE DOS AGENTES
@@ -222,14 +222,14 @@ Os pontos de entrada para agentes são `AGENTS.md` e `CLAUDE.md`, que apenas apo
 - Projeto Scrum independente **Bio-Loop Orchestrator**, chave **BIO** (criação pelo Owner na GOV-04). O projeto RIV não é usado como backlog do Bio-Loop.
 - Épicos: Governança, Base Funcional, Design System, Experiência Pública, Comprador, Vendedor, Admin, Integração & Segurança, Release e Portfólio.
 - Sprints 00 a 10. Tarefas ligadas a épicos; subtarefas só quando justificadas; dependências explícitas.
-- Status: READY, REVIEW e BLOCKED, além dos padrões, respeitando o workflow canônico da Rivelume.
+- Status: READY, REVIEW e BLOCKED, além dos padrões, respeitando o workflow canônico da Rivelume. Nomes efetivos no Jira (DEC-BIO-016): BACKLOG, `Pronto` (READY), `Em andamento` (IN PROGRESS), `Revisar` (REVIEW), BLOCKED e `Concluído` (DONE). Mapeamento completo e transições em `docs/ops/LOCAL_FIRST_ROADMAP.md` §1.2.
 - Formato das tarefas: Objetivo, Contexto, Escopo, Fora de escopo, Dependências, Critérios de aceitação, DoD, Evidências, Gate.
-- Gates do Owner como tarefas com o label `owner-gate`. Outros labels: `sprint-XX`, `owner-decision`, `blocker`.
-- Configuração efetiva (workflow, board): **PENDENTE**, na GOV-04.
+- Gates do Owner como tarefas com o label `owner-gate`. Outros labels: `sprint-XX`, `owner-decision`, `blocker`. `owner-decision` também marca inclusão excepcional em sprint por decisão do Owner (por exemplo, CI-02 / BIO-12); não existe label `exceptional-inclusion`.
+- Configuração efetiva: **CONFIGURADA** na GOV-04 (BIO-14, 09/12/2026). Projeto BIO (team-managed), board 266, épicos BIO-1 a BIO-10, sprints 217 (Sprint 00) a 227 (Sprint 10). Evidência: `docs/ops/done/GOV-04.done.md`.
 
 # 13. ROADMAP
 
-Aprovado pelo Owner em 02/12/2026 (DEC-BIO-001). O detalhamento por sprint (escopo, non-goals, dependências, riscos, critérios, evidências, DoD e stop condition) será registrado em `docs/ops/LOCAL_FIRST_ROADMAP.md` (GOV-02, PENDENTE).
+Aprovado pelo Owner em 02/12/2026 (DEC-BIO-001). O detalhamento por sprint (objetivo, escopo, non-goals, dependências, tarefas, entregáveis, riscos, critérios, validações, evidências, DoD, gate e stop condition) está em `docs/ops/LOCAL_FIRST_ROADMAP.md` (GOV-02 / BIO-15), subordinado a este documento.
 
 | Sprint | Nome | Ambiente | Gate de saída |
 |---|---|---|---|
@@ -245,7 +245,7 @@ Aprovado pelo Owner em 02/12/2026 (DEC-BIO-001). O detalhamento por sprint (esco
 | 09 | Production Release | Produção | Aprovação de custo → OWNER LAUNCH APPROVAL → PRODUCTION VALIDATION |
 | 10 | Portfolio & Closure | Publicação | OWNER CLOSURE APPROVAL |
 
-Sequência da Sprint 00: GOV-01 → GOV-03 → GOV-04 → GOV-02 → GOV-05 → G0.
+Sequência da Sprint 00: GOV-01 → GOV-03 → GOV-04 → GOV-02 → GOV-05 → G0, com a CI-02 incluída por decisão do Owner (02/12/2026; BIO-12, label `owner-decision`). A Sprint 00 só é concluída depois de GOV-02, GOV-05 e G0.
 
 Mudanças no roadmap só ocorrem com evidência de necessidade técnica ou decisão do Owner.
 
@@ -329,15 +329,15 @@ O objetivo corrente fica no topo de `docs/ops/STATUS.md`. Não será criado `CUR
 
 ## DEC-BIO-005 — Jira como única fila operacional (P3)
 **Status:** APROVADO PELO OWNER em 02/12/2026.
-Vale depois da configuração do Jira (GOV-04). `BACKLOG.md` e demais documentos históricos são preservados.
+Vale depois da configuração do Jira (GOV-04). `BACKLOG.md` e demais documentos históricos são preservados. **Em vigor desde 09/12/2026** (GOV-04 / BIO-14).
 
 ## DEC-BIO-006 — Status READY, REVIEW e BLOCKED no Jira (P4)
 **Status:** APROVADO PELO OWNER em 02/12/2026.
-Respeitando o workflow canônico da Rivelume. Configuração efetiva PENDENTE (GOV-04).
+Respeitando o workflow canônico da Rivelume. **Configurado** na GOV-04 (09/12/2026); nomes efetivos e mapeamento na DEC-BIO-016.
 
 ## DEC-BIO-007 — Isolamento da produção (P5)
-**Status:** ESTRATÉGIA APROVADA PELO OWNER em 02/12/2026; configuração PENDENTE.
-Priorizar a desativação dos deploys automáticos pelo painel, antes do primeiro push. Validar as configurações efetivas da Vercel e da Railway na GOV-03. Nenhuma configuração remota foi alterada até esta versão.
+**Status:** ESTRATÉGIA APROVADA PELO OWNER em 02/12/2026; **CONFIGURADA E VERIFICADA** na GOV-03 (PR #3, `b5ad8cf`, 03/12/2026).
+Priorizar a desativação dos deploys automáticos pelo painel, antes do primeiro push. Validar as configurações efetivas da Vercel e da Railway na GOV-03. Resultado: Vercel desconectada do Git e Railway com auto-deploy desativado; nenhum deploy novo em pushes e merges reais. Reversão somente na Sprint 09, com autorização do Owner (`docs/ops/done/GOV-03.done.md`).
 
 ## DEC-BIO-008 — Portfólio Rivelume (P6)
 **Status:** APROVADO PELO OWNER em 02/12/2026.
@@ -345,11 +345,11 @@ Na Sprint 10 serão criadas uma nova decisão e uma nova tarefa no RIV. A RIV-44
 
 ## DEC-BIO-009 — Estratégia Git
 **Status:** APROVADO PELO OWNER em 02/12/2026.
-`main` congelada em `e29cc21`, `develop` como integração, branches de tarefa ligadas ao Jira, proteção da `main`, PR e revisão antes de merges, nenhum merge na `main` antes do G8 e nenhum deploy automático não autorizado, incluindo previews. Configuração efetiva PENDENTE (GOV-03).
+`main` congelada em `e29cc21`, `develop` como integração, branches de tarefa ligadas ao Jira, proteção da `main`, PR e revisão antes de merges, nenhum merge na `main` antes do G8 e nenhum deploy automático não autorizado, incluindo previews. **Configurado** na GOV-03: rulesets `main-freeze` e `develop-integration`, `develop` como base dos PRs.
 
 ## DEC-BIO-010 — Projeto Jira independente
 **Status:** APROVADO PELO OWNER em 02/12/2026.
-Projeto Scrum "Bio-Loop Orchestrator", chave BIO. Criação PENDENTE (GOV-04).
+Projeto Scrum "Bio-Loop Orchestrator", chave BIO. **Criado** pelo Owner e configurado na GOV-04 (09/12/2026).
 
 ## DEC-BIO-011 — README
 **Status:** APROVADO PELO OWNER em 02/12/2026.
@@ -371,17 +371,28 @@ A GOV-01 pode permanecer em LOCAL DONE durante a GOV-03 (Seção 9.4). Sem dispe
 **Status:** APROVADO PELO OWNER em 02/12/2026.
 Regressões da tarefa impedem o Done; dívidas preexistentes documentadas e atribuídas a sprints futuras não bloqueiam tarefas fora do seu escopo (Seção 16). A eliminação dos falsos sucessos segue obrigatória para a conclusão do produto.
 
+## DEC-BIO-016 — Configuração efetiva do Jira BIO
+**Status:** APROVADO PELO OWNER em 09/12/2026 (REVIEW da GOV-04 / BIO-14); registrado nesta FdV na GOV-02.
+- Os status da FdV correspondem aos nomes do Jira: READY = `Pronto`, IN PROGRESS = `Em andamento`, REVIEW = `Revisar`, DONE = `Concluído`, além de BACKLOG e BLOCKED.
+- O workflow não é alterado novamente sem decisão do Owner. `Concluído` não tem reabertura nesta fase.
+- As transições de saída de BLOCKED ficam registradas como não testadas.
+- O nome do board ("BLO board") é pendência cosmética não bloqueante. A Sprint 00 não é iniciada no Jira com datas inventadas.
+- A inclusão excepcional da CI-02 é marcada pelo label `owner-decision`; o label `exceptional-inclusion` não é criado.
+
 ---
 
 # 19. PENDÊNCIAS EXPLÍCITAS (NÃO AUTORIZADAS)
 
 | Pendência | Onde será tratada |
 |---|---|
-| Configuração efetiva da Vercel (root directory, deploys automáticos, previews) e da Railway (branch e auto-deploy) | GOV-03 |
-| Proteção da `main` no GitHub | GOV-03 |
-| Criação e configuração do projeto Jira BIO | GOV-04 |
-| `LOCAL_FIRST_ROADMAP.md` e reconciliação de STATUS, BACKLOG e relatórios de conclusão | GOV-02 |
-| Reconciliação de `docs/ops/MANUAL_APPROVAL_MODE.md`, `docs/ops/ORCHESTRATION_LOOP.md` (passo 6: commit ≠ DONE; fila pelo Jira), `docs/ops/DONE_REPORT_TEMPLATE.md` (§8.3, item 8) e `docs/agents/01_ORCHESTRATOR.md` (stack recomendada desatualizada) | GOV-02 |
+| ~~Configuração efetiva da Vercel e da Railway~~ | RESOLVIDA na GOV-03 (DEC-BIO-007) |
+| ~~Proteção da `main` no GitHub~~ | RESOLVIDA na GOV-03 (`main-freeze`) |
+| ~~Criação e configuração do projeto Jira BIO~~ | RESOLVIDA na GOV-04 (DEC-BIO-016) |
+| ~~`LOCAL_FIRST_ROADMAP.md` e reconciliação de STATUS, BACKLOG e relatórios de conclusão~~ | RESOLVIDA na GOV-02 (aprovada em 13/12/2026) |
+| ~~Reconciliação de `MANUAL_APPROVAL_MODE.md`, `ORCHESTRATION_LOOP.md`, `DONE_REPORT_TEMPLATE.md` e `01_ORCHESTRATOR.md`~~ | RESOLVIDA na GOV-02 (aprovada em 13/12/2026) |
+| Nome do board Jira ("BLO board") | Pendência cosmética não bloqueante (DEC-BIO-016) |
+| Validação das transições de saída de BLOCKED no Jira | Pendência não bloqueante; registrar na primeira utilização real (DEC-BIO-016) |
+| ~~Correspondência G1–G7 ↔ gates de saída das Sprints 01–07~~ | RESOLVIDA: aprovada pelo Owner no REVIEW da GOV-02, 13/12/2026 (`LOCAL_FIRST_ROADMAP.md` §11) |
 | Falso sucesso nas mutações de `apps/web/components/auction-store.tsx` (lance, retirada, disputa, POD) | Sprint 01 |
 | API da Railway fora do ar e estado desconhecido do PostgreSQL de produção | Sprint 09 |
 | Login no navegador em produção entre domínios diferentes (estratégia B5-04) | Sprint 09 |
@@ -395,6 +406,7 @@ Regressões da tarefa impedem o Done; dívidas preexistentes documentadas e atri
 
 | Versão | Data | Descrição | Status |
 |---|---|---|---|
+| 0.2 | 13/12/2026 | Reconciliação da GOV-02 (BIO-15): DEC-BIO-005, 006, 007, 009 e 010 marcadas como em vigor/configuradas; DEC-BIO-016 (configuração efetiva do Jira); §5, §10, §12, §13 e §19 atualizadas; referência ao `LOCAL_FIRST_ROADMAP.md`; G1–G7 como gates de saída das Sprints 01–07 | Aprovada pelo Owner em 13/12/2026 (aprovação documental; integração remota pendente) |
 | 0.1 | 02/12/2026 | Fonte da Verdade canônica inicial (GOV-01): identidade, escopo, arquitetura verificada, governança reconciliada, decisões DEC-BIO-001 a 015; patch de lacunas do REVIEW aplicado (objetivo final, PostgreSQL de produção, pendências explícitas, escopo da GOV-02), exceção de bootstrap e ajuste do DoD | Aprovada pelo Owner em 02/12/2026 (DEC-BIO-013) |
 
 ---

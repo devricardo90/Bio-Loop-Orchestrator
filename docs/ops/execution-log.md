@@ -1,4 +1,26 @@
-# Execution Log - DOCS-01B
+# Execution Log
+
+> Histórico e evidências de execução (FdV §8.1). Entradas novas no topo. Detalhes em `docs/ops/done/<ID>.done.md`.
+
+## Sprint 00 — Recovery & Governance
+
+| Data | ID / Jira | Evento | Evidência |
+|---|---|---|---|
+| 2026-12-02 | GOV-01 / BIO-11 | FdV V0.1 aprovada (DEC-BIO-013); commit local `ef3315c` (exceção DEC-BIO-014) | `done/GOV-01.done.md` |
+| 2026-12-02 | CI-02 / BIO-12 | Runners fixados em `ubuntu-24.04` (`3cace19`); PR #2 mergeado (`19f7eb2`); CI `46958110918` verde | `done/CI-02.done.md` |
+| 2026-12-02 | GOV-01 / BIO-11 | PR #1 mergeado (`bb48bf2`); CI `46960145522` verde | `done/GOV-01.done.md` |
+| 2026-12-02 | GOV-03 / BIO-13 | Vercel desconectada do Git; Railway sem auto-deploy; rulesets `main-freeze` e `develop-integration`; isolamento provado por pushes reais | `done/GOV-03.done.md` |
+| 2026-12-03 | GOV-03 / BIO-13 | PR #3 mergeado pelo Owner (`b5ad8cf`); CI `47148188776` verde | `done/GOV-03.done.md` |
+| 2026-12-09 | GOV-04 / BIO-14 | Workflow validado; 10 épicos, 11 sprints e 7 tarefas criados; PR #4 mergeado (`83f7644`); CI `48412314688` verde; BIO-14 `Concluído` | `done/GOV-04.done.md` |
+| 2026-12-13 | GOV-02 / BIO-15 | Início autorizado; roadmap canônico e reconciliação documental | `done/GOV-02.done.md` |
+
+---
+
+# Histórico: DOCS-01B (preservado)
+
+> Entrada anterior preservada sem alteração. O status "REVIEW — awaiting commit authorization" está desatualizado: o commit `a2ef374` (02/05/2026, "docs: polish Bio-Loop README clarity and screenshot") está na `main` em `e29cc21`. A correção factual do README nesta fase é a GOV-05 (BIO-16).
+
+## Execution Log - DOCS-01B
 
 ## Task: README Product Clarity and Screenshot Polish
 
