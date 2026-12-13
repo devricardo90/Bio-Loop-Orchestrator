@@ -4,9 +4,9 @@
 
 ## Objetivo corrente
 
-**Sprint 00 — Recovery & Governance** (Jira sprint 217, épico BIO-1). Concluir BIO-15 (GOV-02), BIO-16 (GOV-05) e o gate G0 (BIO-17). A Sprint 00 só termina depois das três.
+**Sprint 00 — Recovery & Governance** (Jira sprint 217, épico BIO-1). Concluir BIO-16 (GOV-05) e o gate G0 (BIO-17). A Sprint 00 só termina depois de BIO-15, BIO-16 e BIO-17.
 
-**Atualizado:** 2026-12-13 (GOV-02 / BIO-15)
+**Atualizado:** 2026-12-13 (GOV-05 / BIO-16)
 
 ## Sprint 00
 
@@ -16,13 +16,13 @@
 | CI-02 | BIO-12 | Stabilize GitHub Actions Runner | REMOTE DONE | PR #2, merge `19f7eb2`, CI `46958110918` |
 | GOV-03 | BIO-13 | Production Isolation | REMOTE DONE | PR #3, merge `b5ad8cf`, CI `47148188776` |
 | GOV-04 | BIO-14 | Jira Governance | REMOTE DONE | PR #4, merge `83f7644`, CI `48412314688` |
-| GOV-02 | BIO-15 | Canonical Roadmap and Documentation Reconciliation | LOCAL DONE — push pendente (Jira `Revisar`) | `docs/ops/done/GOV-02.done.md` |
-| GOV-05 | BIO-16 | README Factual Correction | BACKLOG | — |
+| GOV-02 | BIO-15 | Canonical Roadmap and Documentation Reconciliation | REMOTE DONE | PR #5, merge `094bba2`, CI `49115268682` |
+| GOV-05 | BIO-16 | README Factual Correction | LOCAL DONE — push pendente (Jira `Revisar`) | `docs/ops/done/GOV-05.done.md` |
 | G0 | BIO-17 | Owner Governance Approval | BACKLOG | — |
 
 ## Estado verificado (2026-12-13)
 
-- `main` = `e29cc21`, congelada (`main-freeze`). `develop` = `83f7644` (`develop-integration` exige `quick` e `heavy`).
+- `main` = `e29cc21`, congelada (`main-freeze`). `develop` = `094bba2` (`develop-integration` exige `quick` e `heavy`).
 - CI verde na `develop`; runners fixados em `ubuntu-24.04` (CI-02).
 - Produção isolada (GOV-03): Vercel sem conexão Git; Railway sem auto-deploy. Nenhum deploy novo desde 26/05/2026.
 - Produção: Web na Vercel servindo `e29cc21`; API da Railway fora do ar desde 31/07/2026; PostgreSQL de produção em estado desconhecido (Sprint 09).
@@ -30,7 +30,7 @@
 
 ## Próximo passo
 
-Depois da integração remota e da conclusão da BIO-15: BIO-16 (GOV-05), mediante "SIM, pode iniciar".
+Push, PR e merge da BIO-16 (GOV-05); depois, o gate G0 (BIO-17), mediante autorização do Owner. A configuração efetiva de auto-deploy da Railway deve ser reconfirmada no G0.
 
 ---
 

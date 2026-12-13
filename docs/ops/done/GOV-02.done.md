@@ -1,12 +1,14 @@
 # GOV-02 - Canonical Roadmap and Documentation Reconciliation
 
-**Date:** 2026-12-13 | **Status:** LOCAL DONE - PUSH APPROVAL PENDING (REVIEW fully approved on 2026-12-13; committed locally, not pushed)
+**Date:** 2026-12-13 | **Status:** REMOTE DONE (Jira BIO-15 `Concluído`)
+
+> **Updated by GOV-05 (BIO-16) on 2026-12-13.** The original status at writing time was "LOCAL DONE - PUSH APPROVAL PENDING". The body is preserved as written.
 
 | Field | Value |
 |---|---|
 | Sprint | 00 - Recovery & Governance |
-| Jira | [BIO-15](https://ricardodesouzafrancisco.atlassian.net/browse/BIO-15) (`Revisar` once this report is submitted) |
-| Branch | `gov/BIO-15-roadmap-reconciliation`, created from `develop` at `83f7644`. Local commit `docs(governance): establish canonical local-first roadmap (BIO-15)`; not pushed. |
+| Jira | [BIO-15](https://ricardodesouzafrancisco.atlassian.net/browse/BIO-15) (`Concluído` on 2026-12-13, after remote validation) |
+| Branch | `gov/BIO-15-roadmap-reconciliation`, created from `develop` at `83f7644`. Commit `36781fd`; merged via PR #5 (merge commit `094bba2`, 2026-12-13T13:26:16Z); PR CI runs `49113739727` and `49113746003` and post-merge CI run `49115268682` green; no new Vercel, Railway or GitHub deployment; `main` unchanged at `e29cc21`. |
 | References | `docs/FONTE-DA-VERDADE.md` §8.4, §12, §13, §18, §19; DEC-BIO-001, 004, 005, 006, 007, 009, 010 |
 
 ## Owner authorizations
@@ -121,8 +123,8 @@ Not modified (history, FdV §8.4): `BACKLOG.md`, `BACKLOG1`–`BACKLOG7.md`, `ST
 | Start | Approved by the Owner on 2026-12-13 |
 | REVIEW | Fully approved by the Owner on 2026-12-13 (FdV V0.2 item by item) |
 | Commit | Approved; local commit on `gov/BIO-15-roadmap-reconciliation` |
-| Push / PR into `develop` | **Pending Owner approval** |
-| Merge | Pending |
+| Push / PR into `develop` | Approved by the Owner; PR #5 |
+| Merge | Approved by the Owner; merge commit `094bba2`; BIO-15 moved to `Concluído` after remote validation |
 
 ## Next
 

@@ -13,6 +13,8 @@
 | 2026-12-03 | GOV-03 / BIO-13 | PR #3 mergeado pelo Owner (`b5ad8cf`); CI `47148188776` verde | `done/GOV-03.done.md` |
 | 2026-12-09 | GOV-04 / BIO-14 | Workflow validado; 10 épicos, 11 sprints e 7 tarefas criados; PR #4 mergeado (`83f7644`); CI `48412314688` verde; BIO-14 `Concluído` | `done/GOV-04.done.md` |
 | 2026-12-13 | GOV-02 / BIO-15 | Início autorizado; roadmap canônico e reconciliação documental | `done/GOV-02.done.md` |
+| 2026-12-13 | GOV-02 / BIO-15 | FdV V0.2 e roadmap v1.0 aprovados; commit `36781fd`; PR #5 mergeado (`094bba2`); CI `49115268682` verde; BIO-15 `Concluído` | `done/GOV-02.done.md` |
+| 2026-12-13 | GOV-05 / BIO-16 | Início autorizado; correção factual do README | `done/GOV-05.done.md` |
 
 ---
 
