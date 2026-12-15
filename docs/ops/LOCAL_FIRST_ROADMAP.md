@@ -2,7 +2,7 @@
 
 > Guia canônico de execução das 11 sprints aprovadas (DEC-BIO-001), da Sprint 00 até o encerramento do projeto.
 
-**Versão:** 1.0 (GOV-02 / BIO-15) | **Data:** 13/12/2026 | **Status:** APROVADO PELO OWNER em 13/12/2026 (aprovação documental; integração remota na `develop` pendente)
+**Versão:** 1.0 (GOV-02 / BIO-15) | **Data:** 13/12/2026 | **Status:** APROVADO PELO OWNER em 13/12/2026; integrado na `develop` pela GOV-02 (PR #5, `094bba2`). Aprovação reafirmada no G0 (DEC-BIO-017).
 **Subordinado a:** `docs/FONTE-DA-VERDADE.md` (FdV). Em caso de divergência, a FdV prevalece e a divergência é reportada (FdV §8.2).
 **Execução operacional:** Jira, projeto BIO, board 266. Este documento define *como* cada sprint é conduzida; o Jira registra *o que* está em execução.
 
@@ -135,9 +135,9 @@ As sprints são sequenciais: uma sprint só começa depois do gate de saída da 
 | CI-02 | BIO-12 | Stabilize GitHub Actions Runner (`owner-decision`) | REMOTE DONE (PR #2, `19f7eb2`) |
 | GOV-03 | BIO-13 | Production Isolation | REMOTE DONE (PR #3, `b5ad8cf`) |
 | GOV-04 | BIO-14 | Jira Governance | REMOTE DONE (PR #4, `83f7644`) |
-| GOV-02 | BIO-15 | Canonical Roadmap and Documentation Reconciliation | Em andamento (este documento) |
-| GOV-05 | BIO-16 | README Factual Correction | BACKLOG (bloqueada por BIO-15) |
-| G0 | BIO-17 | Owner Governance Approval (`owner-gate`) | BACKLOG (bloqueada por BIO-16 e BIO-12) |
+| GOV-02 | BIO-15 | Canonical Roadmap and Documentation Reconciliation | REMOTE DONE (PR #5, `094bba2`) |
+| GOV-05 | BIO-16 | README Factual Correction | REMOTE DONE (PR #6, `6ebf071`) |
+| G0 | BIO-17 | Owner Governance Approval (`owner-gate`) | G0 aprovado em 13/12/2026 (DEC-BIO-017); integração remota pendente |
 
 **Entregáveis.** FdV V0.1 aprovada; CI verde com runners fixados; produção isolada (Vercel sem Git, Railway sem auto-deploy, rulesets `main-freeze` e `develop-integration`); projeto Jira BIO configurado; este roadmap; documentação operacional reconciliada; README factual na `develop`.
 

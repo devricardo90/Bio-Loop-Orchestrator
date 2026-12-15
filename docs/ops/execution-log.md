@@ -15,6 +15,10 @@
 | 2026-12-13 | GOV-02 / BIO-15 | Início autorizado; roadmap canônico e reconciliação documental | `done/GOV-02.done.md` |
 | 2026-12-13 | GOV-02 / BIO-15 | FdV V0.2 e roadmap v1.0 aprovados; commit `36781fd`; PR #5 mergeado (`094bba2`); CI `49115268682` verde; BIO-15 `Concluído` | `done/GOV-02.done.md` |
 | 2026-12-13 | GOV-05 / BIO-16 | Início autorizado; correção factual do README | `done/GOV-05.done.md` |
+| 2026-12-13 | GOV-05 / BIO-16 | Commit `8a0b5f3`; PR #6 mergeado (`6ebf071`); CI `49117782280` verde; BIO-16 `Concluído` | `done/GOV-05.done.md` |
+| 2026-12-13 | G0 / BIO-17 | Contrato aprovado; evidências da Sprint 00 consolidadas; Railway com 0 gatilhos de deploy; FdV V0.2.1 (contagem de testes) | `done/G0.done.md` |
+| 2026-12-13 | G0 / BIO-17 | **G0 aprovado pelo Owner** (DEC-BIO-017); encerramento da Sprint 00 condicionado ao REMOTE DONE da BIO-17 | `done/G0.done.md` |
+| 2026-12-15 | G0 / BIO-17 | Commit local autorizado (`docs(governance): approve G0 and finalize Sprint 00 (BIO-17)`) | `done/G0.done.md` |
 
 ---
 

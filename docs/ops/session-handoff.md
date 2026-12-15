@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Updated:** 2026-12-13 (GOV-05) | **Phase:** LOCAL FIRST, Sprint 00 (Recovery & Governance)
+**Updated:** 2026-12-15 (G0) | **Phase:** LOCAL FIRST, Sprint 00 (Recovery & Governance)
 
 ## Read first
 - `docs/FONTE-DA-VERDADE.md` (V0.1, approved by the Owner on 2026-12-02; DEC-BIO-013)
@@ -16,8 +16,8 @@
 | GOV-03 | BIO-13 | REMOTE DONE (Concluído) |
 | GOV-04 | BIO-14 | REMOTE DONE (Concluído) |
 | GOV-02 | BIO-15 | REMOTE DONE (Concluído) |
-| GOV-05 | BIO-16 | LOCAL DONE - PUSH APPROVAL PENDING (Revisar) |
-| G0 | BIO-17 | BACKLOG (`owner-gate`; blocked by BIO-16 and BIO-12) |
+| GOV-05 | BIO-16 | REMOTE DONE (Concluído) |
+| G0 | BIO-17 | G0 APPROVED (DEC-BIO-017); LOCAL DONE - PUSH APPROVAL PENDING (Revisar) |
 
 Epics BIO-1 to BIO-10. Sprints 00–10 have IDs 217–227. Details: `docs/ops/done/GOV-04.done.md`.
 
@@ -40,12 +40,16 @@ Epics BIO-1 to BIO-10. Sprints 00–10 have IDs 217–227. Details: `docs/ops/do
   - Commit `36781fd`, merged via PR #5 (`094bba2`, 2026-12-13).
   - Post-merge CI run `49115268682` is green. No new deployment. BIO-15 is `Concluído`.
   - FdV V0.2 (DEC-BIO-016) and `LOCAL_FIRST_ROADMAP.md` v1.0 are the integrated canonical references.
-- `GOV-05 — README Factual Correction` (BIO-16): **LOCAL DONE - PUSH APPROVAL PENDING**.
-  - REVIEW approved on 2026-12-13. Branch `docs/BIO-16-readme-factual` (from `develop` `094bba2`). Committed locally, not pushed. BIO-16 stays in `Revisar`.
-  - README corrected (implemented / validated / historical / planned); GOV-02 post-merge doc updates included. Details: `docs/ops/done/GOV-05.done.md`.
+- `GOV-05 — README Factual Correction` (BIO-16): **REMOTE DONE**.
+  - Commit `8a0b5f3`, merged via PR #6 (`6ebf071`, 2026-12-13).
+  - Post-merge CI run `49117782280` is green. No new deployment. BIO-16 is `Concluído`.
+- `G0 — Owner Governance Approval` (BIO-17): **G0 APPROVED on 2026-12-13 (DEC-BIO-017); LOCAL DONE - PUSH APPROVAL PENDING**.
+  - Branch `gov/BIO-17-g0-governance-approval` (from `develop` `6ebf071`). Committed locally, not pushed. BIO-17 stays in `Revisar`.
+  - Sprint 00 closes definitively at BIO-17 REMOTE DONE.
+  - Sprint 00 evidence consolidated; Railway auto-deploy reconfirmed from configuration (0 deployment triggers); FdV V0.2.1 test-count fix. Details: `docs/ops/done/G0.done.md`.
 
 ## Verified state
-- `main` = `e29cc21`, frozen by `main-freeze`. `develop` = `094bba2`.
+- `main` = `e29cc21`, frozen by `main-freeze`. `develop` = `6ebf071` (pre-G0 baseline; the definitive Sprint 01 entry baseline is the validated BIO-17 merge).
 - Isolation from GOV-03 is in place:
   - Vercel: Git disconnected, `createDeployments=disabled`.
   - Railway: auto-deploy disabled.
@@ -61,9 +65,10 @@ Epics BIO-1 to BIO-10. Sprints 00–10 have IDs 217–227. Details: `docs/ops/do
   - Board name "BLO board": non-blocking cosmetic pending item. Sprint 00 is not started with invented dates.
 
 ## Next (each step needs explicit Owner authorization)
-1. GOV-05 (BIO-16): push and PR into `develop` (pending Owner approval) → merge → remote validation → `Concluído`.
-2. G0 (BIO-17): Owner Governance Approval. Reconfirm the Railway auto-deploy configuration there. Sprint 00 ends after BIO-15, BIO-16 and BIO-17.
-3. Sprint 01 per `docs/ops/LOCAL_FIRST_ROADMAP.md` §4.
+1. G0 (BIO-17): push and PR into `develop` (pending Owner approval) → merge → remote validation → `Concluído`. Sprint 00 closes then.
+2. Sprint 01 (Functional Foundation) per `docs/ops/LOCAL_FIRST_ROADMAP.md` §4, only on explicit Owner authorization (DEC-BIO-017).
+
+Non-blocking pending items: board name; BLOCKED-exit validation on first real use; PowerShell-only root scripts (Sprint 01); local functional validation (Sprint 01).
 
 ## Hard stops
 - No push, merge or deploy without explicit Owner approval. `main` stays frozen until G8.
