@@ -2,9 +2,9 @@
 
 > Documento canônico de produto e governança do Bio-Loop Orchestrator.
 
-**Versão:** 0.2
+**Versão:** 0.2.1
 **Data:** 13/12/2026
-**Status:** V0.1 APROVADA PELO OWNER em 02/12/2026 (GOV-01, opção A, com patch de lacunas e ajustes de governança; DEC-BIO-013). V0.2 (reconciliação da GOV-02 / BIO-15) **APROVADA PELO OWNER em 13/12/2026** (aprovação documental, item a item); integração remota na `develop` pendente dos gates de push e merge. Decisões e itens marcados como PENDENTE continuam sem autorização até decisão do Owner.
+**Status:** V0.1 APROVADA PELO OWNER em 02/12/2026 (GOV-01, opção A, com patch de lacunas e ajustes de governança; DEC-BIO-013). V0.2 (reconciliação da GOV-02 / BIO-15) **APROVADA PELO OWNER em 13/12/2026** (aprovação documental, item a item) e integrada na `develop` (PR #5, `094bba2`). V0.2.1 (correção factual da contagem de testes na §5 e registro da DEC-BIO-017, G0) **APROVADA PELO OWNER em 13/12/2026**; integração remota na `develop` pendente dos gates de push e merge da BIO-17. Decisões e itens marcados como PENDENTE continuam sem autorização até decisão do Owner.
 **Referência metodológica:** Fonte da Verdade — Rivelume Labs V1.1 (08/11/2026), §16 a §20. Ela é usada como método, não como escopo: o produto, a stack e as decisões da Rivelume não se aplicam ao Bio-Loop.
 **Baseline Git:** `main` em `e29cc2135a59f1697c08431c719e08c408985462` (verificada em 02/12/2026: local = `origin/main` = remoto).
 
@@ -83,7 +83,7 @@ Nesta fase **não** entram:
 | Jobs | `end_auction` e `no_show` por varredura periódica (`setInterval`) dentro do processo da API | [F] `apps/api/src/jobs/api-jobs.service.ts` |
 | Redis | Provisionado em `docker-compose.yml` e no CI, **sem uso no código da API** | [F] busca em `apps/api/src` (27/11/2026) |
 | Observabilidade | Request ID, logging estruturado, `/health` e `/readiness` | [F] `apps/api/src/observability` |
-| Testes | 16 testes de integração da API, smoke Web, 4 specs Playwright (auth, comprador, vendedor, admin) | [F] `apps/api/test`, `apps/web/test`, `tests/e2e` |
+| Testes | API: 15 scripts em `apps/api/test` (14 de integração e 1 smoke), executados em sequência pelo runner `test/run.mjs`, sem framework de casos: cada arquivo é um script com `node:assert` (242 chamadas de asserção na contagem estática de 13/12/2026), contra um Prisma falso em memória ou verificação estática. Web: 2 scripts (`smoke`, `web-07`). Domain e shared: 1 smoke cada. Playwright: 4 specs com 7 testes (auth, comprador, vendedor, admin), executados no job `heavy` do CI | [F] `apps/api/test`, `apps/web/test`, `packages/*/test`, `tests/e2e` (contagem de 13/12/2026) |
 | CI | GitHub Actions em todo push: `quick` (lint, typecheck, test) e `heavy` (drift Prisma, migrate+seed limpo, E2E) | [F] `.github/workflows/ci.yml` |
 | Hospedagem | Web na Vercel e API e Postgres na Railway. Deploys automáticos isolados desde a GOV-03: Vercel desconectada do Git e Railway sem auto-deploy; reconexão só na Sprint 09 | [F] `docs/ops/done/GOV-03.done.md` |
 
@@ -379,6 +379,17 @@ Regressões da tarefa impedem o Done; dívidas preexistentes documentadas e atri
 - O nome do board ("BLO board") é pendência cosmética não bloqueante. A Sprint 00 não é iniciada no Jira com datas inventadas.
 - A inclusão excepcional da CI-02 é marcada pelo label `owner-decision`; o label `exceptional-inclusion` não é criado.
 
+## DEC-BIO-017 — Owner Governance Approval (G0)
+**Status:** APROVADO PELO OWNER em 13/12/2026 (BIO-17). Registra decisões e fatos já aprovados; não introduz regra nova.
+- O gate G0 (OWNER GOVERNANCE APPROVAL), saída da Sprint 00, está formalmente aprovado.
+- BIO-11 a BIO-16 (GOV-01, CI-02, GOV-03, GOV-04, GOV-02, GOV-05) estão em REMOTE DONE, com PRs #1 a #6 mergeados na `develop` e CI pós-merge verde (`docs/ops/done/G0.done.md`).
+- Esta Fonte da Verdade (V0.2.1) e o `docs/ops/LOCAL_FIRST_ROADMAP.md` (V1.0) estão aprovados.
+- O isolamento efetivo da produção está verificado: Vercel sem conexão Git; Railway com zero gatilhos de deployment (configuração lida em 13/12/2026); nenhum deploy novo desde 26/05/2026.
+- A `main` permanece congelada em `e29cc21` até o G8.
+- Os desenvolvimentos futuros seguem subordinados à estratégia LOCAL FIRST (Seção 7, DEC-BIO-001).
+- O encerramento definitivo da Sprint 00 depende do REMOTE DONE da BIO-17. A baseline anterior ao G0 é `develop` em `6ebf071`; a baseline definitiva de entrada na Sprint 01 é o merge validado da BIO-17.
+- A Sprint 01 só começa mediante autorização explícita do Owner.
+
 ---
 
 # 19. PENDÊNCIAS EXPLÍCITAS (NÃO AUTORIZADAS)
@@ -406,7 +417,8 @@ Regressões da tarefa impedem o Done; dívidas preexistentes documentadas e atri
 
 | Versão | Data | Descrição | Status |
 |---|---|---|---|
-| 0.2 | 13/12/2026 | Reconciliação da GOV-02 (BIO-15): DEC-BIO-005, 006, 007, 009 e 010 marcadas como em vigor/configuradas; DEC-BIO-016 (configuração efetiva do Jira); §5, §10, §12, §13 e §19 atualizadas; referência ao `LOCAL_FIRST_ROADMAP.md`; G1–G7 como gates de saída das Sprints 01–07 | Aprovada pelo Owner em 13/12/2026 (aprovação documental; integração remota pendente) |
+| 0.2.1 | 13/12/2026 | Correção factual da §5 (contagem de testes: arquivos de integração, smoke, runner, asserções e testes E2E) e DEC-BIO-017 (G0), na BIO-17. Sem regra nova | Aprovada pelo Owner em 13/12/2026; integração remota pendente |
+| 0.2 | 13/12/2026 | Reconciliação da GOV-02 (BIO-15): DEC-BIO-005, 006, 007, 009 e 010 marcadas como em vigor/configuradas; DEC-BIO-016 (configuração efetiva do Jira); §5, §10, §12, §13 e §19 atualizadas; referência ao `LOCAL_FIRST_ROADMAP.md`; G1–G7 como gates de saída das Sprints 01–07 | Aprovada pelo Owner em 13/12/2026; integrada na `develop` (PR #5, `094bba2`) |
 | 0.1 | 02/12/2026 | Fonte da Verdade canônica inicial (GOV-01): identidade, escopo, arquitetura verificada, governança reconciliada, decisões DEC-BIO-001 a 015; patch de lacunas do REVIEW aplicado (objetivo final, PostgreSQL de produção, pendências explícitas, escopo da GOV-02), exceção de bootstrap e ajuste do DoD | Aprovada pelo Owner em 02/12/2026 (DEC-BIO-013) |
 
 ---

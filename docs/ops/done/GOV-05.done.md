@@ -1,12 +1,14 @@
 # GOV-05 - README Factual Correction
 
-**Date:** 2026-12-13 | **Status:** LOCAL DONE - PUSH APPROVAL PENDING (REVIEW approved by the Owner on 2026-12-13; committed locally, not pushed)
+**Date:** 2026-12-13 | **Status:** REMOTE DONE (Jira BIO-16 `Concluído`)
+
+> **Updated by G0 (BIO-17) on 2026-12-13.** The original status at writing time was "LOCAL DONE - PUSH APPROVAL PENDING". The body is preserved as written.
 
 | Field | Value |
 |---|---|
 | Sprint | 00 - Recovery & Governance |
-| Jira | [BIO-16](https://ricardodesouzafrancisco.atlassian.net/browse/BIO-16) (`Revisar`) |
-| Branch | `docs/BIO-16-readme-factual`, created from `develop` at `094bba2`. Local commit `docs(readme): correct README to verified project state (BIO-16)`; not pushed. |
+| Jira | [BIO-16](https://ricardodesouzafrancisco.atlassian.net/browse/BIO-16) (`Concluído` on 2026-12-13, after remote validation) |
+| Branch | `docs/BIO-16-readme-factual`, created from `develop` at `094bba2`. Commit `8a0b5f3`; merged via PR #6 (merge commit `6ebf071`, 2026-12-13T13:51:17Z); PR CI runs `49117211190` and `49117221835` and post-merge CI run `49117782280` green; no new Vercel, Railway or GitHub deployment; `main` unchanged at `e29cc21`. |
 | References | `docs/FONTE-DA-VERDADE.md` §1, §2.1, §3, §5, §7; DEC-BIO-011 |
 
 ## Owner authorization (2026-12-13)
@@ -95,8 +97,8 @@ No code, CI, infrastructure or `main` change. No new Jira task.
 | Start | Approved by the Owner on 2026-12-13 |
 | REVIEW | Approved by the Owner on 2026-12-13 |
 | Commit | Approved; local commit on `docs/BIO-16-readme-factual` |
-| Push / PR into `develop` | **Pending Owner approval** |
-| Merge | Pending |
+| Push / PR into `develop` | Approved by the Owner; PR #6 |
+| Merge | Approved by the Owner; merge commit `6ebf071`; BIO-16 moved to `Concluído` after remote validation |
 
 ## Next
 

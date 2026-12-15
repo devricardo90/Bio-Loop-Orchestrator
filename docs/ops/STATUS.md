@@ -4,9 +4,9 @@
 
 ## Objetivo corrente
 
-**Sprint 00 — Recovery & Governance** (Jira sprint 217, épico BIO-1). Concluir BIO-16 (GOV-05) e o gate G0 (BIO-17). A Sprint 00 só termina depois de BIO-15, BIO-16 e BIO-17.
+**Sprint 00 — Recovery & Governance** (Jira sprint 217, épico BIO-1). BIO-11 a BIO-16 concluídas. **G0 aprovado pelo Owner em 13/12/2026 (DEC-BIO-017).** O encerramento definitivo da Sprint 00 depende do REMOTE DONE da BIO-17.
 
-**Atualizado:** 2026-12-13 (GOV-05 / BIO-16)
+**Atualizado:** 2026-12-15 (G0 / BIO-17)
 
 ## Sprint 00
 
@@ -17,20 +17,29 @@
 | GOV-03 | BIO-13 | Production Isolation | REMOTE DONE | PR #3, merge `b5ad8cf`, CI `47148188776` |
 | GOV-04 | BIO-14 | Jira Governance | REMOTE DONE | PR #4, merge `83f7644`, CI `48412314688` |
 | GOV-02 | BIO-15 | Canonical Roadmap and Documentation Reconciliation | REMOTE DONE | PR #5, merge `094bba2`, CI `49115268682` |
-| GOV-05 | BIO-16 | README Factual Correction | LOCAL DONE — push pendente (Jira `Revisar`) | `docs/ops/done/GOV-05.done.md` |
-| G0 | BIO-17 | Owner Governance Approval | BACKLOG | — |
+| GOV-05 | BIO-16 | README Factual Correction | REMOTE DONE | PR #6, merge `6ebf071`, CI `49117782280` |
+| G0 | BIO-17 | Owner Governance Approval | G0 aprovado; LOCAL DONE — push pendente (Jira `Revisar`) | `docs/ops/done/G0.done.md`, DEC-BIO-017 |
 
 ## Estado verificado (2026-12-13)
 
-- `main` = `e29cc21`, congelada (`main-freeze`). `develop` = `094bba2` (`develop-integration` exige `quick` e `heavy`).
+- `main` = `e29cc21`, congelada (`main-freeze`). `develop` = `6ebf071`, baseline anterior ao G0; a baseline definitiva de entrada na Sprint 01 será o merge validado da BIO-17 (`develop-integration` exige `quick` e `heavy`).
 - CI verde na `develop`; runners fixados em `ubuntu-24.04` (CI-02).
-- Produção isolada (GOV-03): Vercel sem conexão Git; Railway sem auto-deploy. Nenhum deploy novo desde 26/05/2026.
+- Produção isolada (GOV-03), reconfirmado no G0 em 13/12/2026: Vercel sem conexão Git; Railway com 0 gatilhos de deploy no projeto (configuração lida, não só a lista de deploys). Nenhum deploy novo desde 26/05/2026 em Vercel, Railway ou GitHub.
 - Produção: Web na Vercel servindo `e29cc21`; API da Railway fora do ar desde 31/07/2026; PostgreSQL de produção em estado desconhecido (Sprint 09).
 - Jira BIO configurado (GOV-04): 10 épicos, sprints 217–227, workflow validado. Mapeamento de status em `LOCAL_FIRST_ROADMAP.md` §1.2.
 
 ## Próximo passo
 
-Push, PR e merge da BIO-16 (GOV-05); depois, o gate G0 (BIO-17), mediante autorização do Owner. A configuração efetiva de auto-deploy da Railway deve ser reconfirmada no G0.
+Push, PR e merge da BIO-17, com validação remota. Depois do REMOTE DONE da BIO-17 (encerramento da Sprint 00): Sprint 01 (Functional Foundation), conforme `LOCAL_FIRST_ROADMAP.md` §4, mediante nova autorização.
+
+## Pendências não bloqueantes
+
+| Pendência | Destino |
+|---|---|
+| Nome do board Jira ("BLO board") | Cosmética, sem sprint definida (DEC-BIO-016) |
+| Validação das transições de saída de BLOCKED | Primeiro uso real (DEC-BIO-016) |
+| Scripts da raiz dependentes de PowerShell (multiplataforma) | Sprint 01 |
+| Validação funcional local (stack, E2E local, fluxos) | Sprint 01 |
 
 ---
 
